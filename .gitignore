@@ -1,0 +1,9 @@
+# Binaries and executables
+*.exe
+*.o
+*.obj
+main.exe
+
+# OS generated files
+.DS_Store
+Thumbs.db

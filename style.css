@@ -1,0 +1,637 @@
+/* ==========================================================================
+   Design System & CSS Variables (Modern Dark Sleek Theme)
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --bg-dark: #090d16;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0d111c 60%, #080b12 100%);
+  --card-bg: rgba(22, 28, 45, 0.75);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-border-glow: rgba(99, 102, 241, 0.25);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.35);
+
+  --accent-cyan: #06b6d4;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-emerald: #10b981;
+
+  /* State Colors */
+  --state-default-bg: rgba(255, 255, 255, 0.05);
+  --state-default-border: rgba(255, 255, 255, 0.12);
+  --state-default-text: #cbd5e1;
+
+  --state-low-bg: rgba(6, 182, 212, 0.15);
+  --state-low-border: rgba(6, 182, 212, 0.4);
+  --state-low-text: #67e8f9;
+
+  --state-high-bg: rgba(245, 158, 11, 0.15);
+  --state-high-border: rgba(245, 158, 11, 0.4);
+  --state-high-text: #fcd34d;
+
+  --state-win-bg: rgba(16, 185, 129, 0.18);
+  --state-win-border: rgba(16, 185, 129, 0.5);
+  --state-win-text: #6ee7b7;
+
+  --state-lose-bg: rgba(244, 63, 94, 0.18);
+  --state-lose-border: rgba(244, 63, 94, 0.5);
+  --state-lose-text: #fda4af;
+
+  --state-error-bg: rgba(239, 68, 68, 0.15);
+  --state-error-border: rgba(239, 68, 68, 0.4);
+  --state-error-text: #fca5a5;
+
+  /* Typography */
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Shadows & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 30px 2px var(--card-border-glow);
+  --shadow-btn: 0 8px 20px -4px var(--primary-glow);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  background: var(--bg-dark);
+  background-image: var(--bg-gradient);
+  color: var(--text-main);
+  padding: 1.5rem 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Screen reader utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================================================
+   Background Ambient Blobs
+   ========================================================================== */
+.background-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.28;
+  animation: floatBlobs 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 380px;
+  height: 380px;
+  background: #6366f1;
+  top: -80px;
+  left: 10%;
+}
+
+.blob-2 {
+  width: 420px;
+  height: 420px;
+  background: #a855f7;
+  bottom: -100px;
+  right: 15%;
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: #06b6d4;
+  top: 40%;
+  right: 5%;
+  animation-duration: 15s;
+  animation-delay: -8s;
+}
+
+@keyframes floatBlobs {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(40px) scale(1.08); }
+  100% { transform: translateY(-30px) scale(0.95); }
+}
+
+/* ==========================================================================
+   Main Game Container
+   ========================================================================== */
+.game-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+/* ==========================================================================
+   Header Section
+   ========================================================================== */
+.game-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.game-title {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+  background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.game-instructions {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.game-instructions strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Status Panel (Attempts & Range)
+   ========================================================================== */
+.status-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.status-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-subtle);
+  margin-bottom: 0.25rem;
+}
+
+.attempts-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.attempts-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #38bdf8;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.attempts-number.warning {
+  color: var(--accent-amber);
+}
+
+.attempts-number.danger {
+  color: var(--accent-rose);
+  animation: pulse-danger 1s infinite alternate;
+}
+
+.attempts-max {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.status-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+@keyframes pulse-danger {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   Input & Form Controls
+   ========================================================================== */
+.guess-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.guess-input {
+  width: 100%;
+  height: 52px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 0 1rem 0 2.85rem;
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.guess-input:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.guess-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.guess-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+/* Hide native number input spinners */
+.guess-input::-webkit-outer-spin-button,
+.guess-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.guess-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 52px;
+  padding: 0 1.5rem;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -4px var(--primary-glow);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -4px rgba(59, 130, 246, 0.4);
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -4px rgba(59, 130, 246, 0.6);
+  filter: brightness(1.08);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Feedback Message Area
+   ========================================================================== */
+.feedback-box {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 64px;
+  padding: 0.9rem 1.15rem;
+  background: var(--state-default-bg);
+  border: 1.5px solid var(--state-default-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feedback-icon {
+  font-size: 1.45rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.feedback-content {
+  flex: 1;
+}
+
+.feedback-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--state-default-text);
+  margin: 0;
+}
+
+/* Dynamic Feedback States */
+.feedback-box.state-low {
+  background: var(--state-low-bg);
+  border-color: var(--state-low-border);
+}
+.feedback-box.state-low .feedback-text {
+  color: var(--state-low-text);
+  font-weight: 600;
+}
+
+.feedback-box.state-high {
+  background: var(--state-high-bg);
+  border-color: var(--state-high-border);
+}
+.feedback-box.state-high .feedback-text {
+  color: var(--state-high-text);
+  font-weight: 600;
+}
+
+.feedback-box.state-win {
+  background: var(--state-win-bg);
+  border-color: var(--state-win-border);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+  animation: pulse-win 2s infinite ease-in-out;
+}
+.feedback-box.state-win .feedback-text {
+  color: var(--state-win-text);
+  font-weight: 700;
+}
+
+.feedback-box.state-lose {
+  background: var(--state-lose-bg);
+  border-color: var(--state-lose-border);
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.25);
+}
+.feedback-box.state-lose .feedback-text {
+  color: var(--state-lose-text);
+  font-weight: 700;
+}
+
+.feedback-box.state-error {
+  background: var(--state-error-bg);
+  border-color: var(--state-error-border);
+}
+.feedback-box.state-error .feedback-text {
+  color: var(--state-error-text);
+  font-weight: 600;
+}
+
+@keyframes pulse-win {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ==========================================================================
+   Guess History Section
+   ========================================================================== */
+.history-section {
+  margin-bottom: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeIn 0.3s ease;
+}
+
+.history-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  margin-bottom: 0.65rem;
+}
+
+.guess-history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.history-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-pill.pill-low {
+  border-color: var(--state-low-border);
+  color: var(--state-low-text);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.history-pill.pill-high {
+  border-color: var(--state-high-border);
+  color: var(--state-high-text);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.history-pill.pill-win {
+  border-color: var(--state-win-border);
+  color: var(--state-win-text);
+  background: rgba(16, 185, 129, 0.15);
+}
+
+/* ==========================================================================
+   Actions Panel & Utilities
+   ========================================================================== */
+.actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Shake Animation for Invalid Input / Errors */
+.shake {
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(3px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.game-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .game-container {
+    padding: 1.75rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .guess-form {
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .status-panel {
+    gap: 0.5rem;
+  }
+
+  .status-card {
+    padding: 0.75rem 0.5rem;
+  }
+}
